@@ -4,30 +4,30 @@ import { Mail, Phone, MapPin, Send, ChevronRight, CheckCircle } from 'lucide-rea
 
 const contactInfo = [
   {
-    name: 'Dr. Asha Anish Madhavan',
-    role: 'Editor (Engineering & Nanotechnology)',
-    institution: 'Amity University Dubai',
-    location: 'Dubai International Academic City, Dubai, UAE',
-    email: 'amadhavan@amityuniversity.ae',
-    phone: '+971 55 842 5297',
+    name: 'Dr. V.R. Panse',
+    role: 'Principal Contact',
+    institution: 'Director, Radhakisan Foundation',
+    location: 'Nagbhid, India',
+    email: 'editor@.....................com',
+    phone: '+91 9420249057 (WhatsApp / Calling)',
     accent: 'var(--accent)',
   },
   {
-    name: 'Dr. Jyoti Giri',
-    role: 'Editor (Chemistry)',
-    institution: 'Tribhuvan University, Nepal',
-    location: 'Kathmandu, Bagmati Province, Nepal',
-    email: 'jyoti.giri@trc.tu.edu.np',
-    phone: '+977-1-5454975',
+    name: 'Dr. Arti Hadap',
+    role: 'Support Contact',
+    institution: null,
+    location: null,
+    email: 'info@technoscienceacademy.com',
+    phone: '+91-9820507919 (WhatsApp / Calling)',
     accent: 'var(--accent-2)',
   },
   {
-    name: 'Dr. Rakesh Sharma',
-    role: 'Editor (Physics)',
-    institution: 'National Defence Academy, Pune',
-    location: 'Pune 411023, Maharashtra, India',
-    email: 'rakeshsharma.nda78@gmail.com',
-    phone: '+91 9172422782',
+    name: 'Dr. Aparna Dixit',
+    role: 'Support Contact',
+    institution: null,
+    location: null,
+    email: 'info@technoscienceacademy.com',
+    phone: '+91-9450770545 (WhatsApp / Calling)',
     accent: 'var(--accent-3)',
   },
 ]
@@ -213,10 +213,14 @@ export default function ContactPage() {
                     <Phone size={14} color="var(--subtle)" style={{ flexShrink: 0 }} />
                     <span style={{ fontSize: 12, color: 'var(--muted)' }}>{contact.phone}</span>
                   </div>
-                  <div className="flex items-start gap-2">
-                    <MapPin size={14} color="var(--subtle)" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <span style={{ fontSize: 12, color: 'var(--muted)' }}>{contact.institution}, {contact.location}</span>
-                  </div>
+                  {(contact.institution || contact.location) && (
+                    <div className="flex items-start gap-2">
+                      <MapPin size={14} color="var(--subtle)" style={{ flexShrink: 0, marginTop: 2 }} />
+                      <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+                        {[contact.institution, contact.location].filter(Boolean).join(', ')}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
