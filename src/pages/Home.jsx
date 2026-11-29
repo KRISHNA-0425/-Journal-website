@@ -93,20 +93,42 @@ function HeroSection() {
           }}
         >
           {[
-            { label: 'Research Domains', value: '8+' },
-            { label: 'Editorial Experts', value: '3' },
+            { label: 'Research Domains',  value: '12+', targetId: 'focus-areas' },
+            { label: 'Editorial Experts', value: '3',   targetId: 'editorial-board-preview' },
             { label: 'Open Access',       value: '100%' },
             { label: 'Peer Reviewed',     value: 'Yes' },
-          ].map(stat => (
-            <div key={stat.label} className="stat-card">
-              <div style={{ fontSize: 'clamp(1.3rem, 3vw, 1.75rem)', fontFamily: '"Space Grotesk",sans-serif', fontWeight: 700, color: 'var(--accent)', marginBottom: 4 }}>
-                {stat.value}
+          ].map(stat => {
+            const content = (
+              <>
+                <div style={{ fontSize: 'clamp(1.3rem, 3vw, 1.75rem)', fontFamily: '"Space Grotesk",sans-serif', fontWeight: 700, color: 'var(--accent)', marginBottom: 4 }}>
+                  {stat.value}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--muted)', letterSpacing: '0.03em' }}>
+                  {stat.label}
+                </div>
+              </>
+            )
+            if (stat.targetId) {
+              return (
+                <button
+                  key={stat.label}
+                  type="button"
+                  className="stat-card"
+                  style={{ cursor: 'pointer', width: '100%', transition: 'transform 0.15s ease, border-color 0.2s ease, background 0.2s ease' }}
+                  onClick={() => document.getElementById(stat.targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = 'var(--accent)' }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = 'var(--glass-border)' }}
+                >
+                  {content}
+                </button>
+              )
+            }
+            return (
+              <div key={stat.label} className="stat-card">
+                {content}
               </div>
-              <div style={{ fontSize: 12, color: 'var(--muted)', letterSpacing: '0.03em' }}>
-                {stat.label}
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
 
