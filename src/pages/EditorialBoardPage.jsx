@@ -297,7 +297,7 @@ export default function EditorialBoardPage() {
         <div className="container-xl">
           <div style={{ marginBottom: 32 }}>
             <span className="label">Board Members</span>
-            <h2 className="heading-lg">International Editorial Members</h2>
+            <h2 className="heading-lg">Review Editorial Members</h2>
           </div>
 
           <div className="flex flex-col gap-8">
