@@ -5,6 +5,7 @@ import {
   Atom, FlaskConical, Cpu, Leaf,
   Zap, Globe2, BookOpen, Users, FileText, Award,
   Microscope, Layers, Binary, Wind, Heart, Beaker,
+  Brain, Network, Database, Sprout,
 } from 'lucide-react'
 
 // ─────────────────────────────────────────────
@@ -138,6 +139,10 @@ const focusAreas = [
   { icon: Cpu,        label: 'Engineering',          desc: 'Interdisciplinary engineering',           accent: 'var(--accent)'   },
   { icon: Globe2,     label: 'Mathematical Sciences',desc: 'Applied mathematics & modelling',         accent: 'var(--accent-3)' },
   { icon: Beaker,     label: 'Research Methods',     desc: 'Novel methodologies & instrumentation',   accent: 'var(--accent-2)' },
+  { icon: Brain,      label: 'Artificial Intelligence', desc: 'Neural networks & intelligent systems', accent: 'var(--accent)'   },
+  { icon: Network,    label: 'Machine Learning',     desc: 'Deep learning, predictive models & data', accent: 'var(--accent-2)' },
+  { icon: Database,   label: 'Computer Systems',     desc: 'Distributed systems, cloud & security',   accent: 'var(--accent-3)' },
+  { icon: Sprout,     label: 'Sustainable Computing',desc: 'Green tech, energy-aware AI & climate',   accent: 'var(--accent-4)' },
 ]
 
 function FocusAreasSection() {
